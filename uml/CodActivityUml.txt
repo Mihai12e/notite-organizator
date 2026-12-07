@@ -1,0 +1,19 @@
+@startuml
+start
+:Utilizatorul modifică o notă;
+:Salvare în baza de date locală;
+if (Conexiune la internet?) then (nu)
+  :Adăugare în coada offline;
+  :Așteptare conexiune;
+endif
+:Autentificare cu token;
+:Trimitere modificări pe server;
+if (Conflict de versiuni?) then (da)
+  :Rezolvare conflict (versiunea cea mai recentă);
+endif
+:Server salvează versiunea criptată;
+:Descărcare modificări de la alte dispozitive;
+:Actualizare baza de date locală;
+:Afișare mesaj „Sincronizat”;
+stop
+@enduml
